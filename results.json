@@ -1,0 +1,58 @@
+[
+  {
+    "law": "orbit period",
+    "points": 6,
+    "fixed_by_units": true,
+    "error_with_units": 0.0121,
+    "error_without": 0.1505
+  },
+  {
+    "law": "orbit period",
+    "points": 30,
+    "fixed_by_units": true,
+    "error_with_units": 0.0063,
+    "error_without": 0.0567
+  },
+  {
+    "law": "heat from a black body",
+    "points": 6,
+    "fixed_by_units": true,
+    "error_with_units": 0.0141,
+    "error_without": 0.2715
+  },
+  {
+    "law": "heat from a black body",
+    "points": 30,
+    "fixed_by_units": true,
+    "error_with_units": 0.0063,
+    "error_without": 0.065
+  },
+  {
+    "law": "pressure drop in a pipe",
+    "points": 6,
+    "fixed_by_units": false,
+    "error_with_units": 0.0317,
+    "error_without": 0.2678
+  },
+  {
+    "law": "pressure drop in a pipe",
+    "points": 30,
+    "fixed_by_units": false,
+    "error_with_units": 0.0119,
+    "error_without": 0.0763
+  },
+  {
+    "law": "drag on a slow sphere",
+    "points": 6,
+    "fixed_by_units": false,
+    "error_with_units": 0.0837,
+    "error_without": 0.2705
+  },
+  {
+    "law": "drag on a slow sphere",
+    "points": 30,
+    "fixed_by_units": false,
+    "error_with_units": 0.0349,
+    "error_without": 0.0733
+  }
+]
