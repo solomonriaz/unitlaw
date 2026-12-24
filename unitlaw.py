@@ -97,7 +97,11 @@ def find_law(target: str, units: Mapping[str, str], data: Mapping[str, Sequence[
     base = logs @ np.array([float(p) for p in start])
     rest = np.log(values[target]) - base
     design = np.column_stack([np.ones(len(rest)), *(logs @ np.array(g, dtype=float) for g in free)])
-    fit = np.linalg.lstsq(design, rest, rcond=None)[0]
+    fit, _, rank, _ = np.linalg.lstsq(design, rest, rcond=None)
+    if rank < design.shape[1]:
+        raise ValueError(
+            f"units leave {len(free)} powers open, and the data is not varied enough to fix them"
+        )
     powers = np.array([float(p) for p in start])
     for weight, group in zip(fit[1:], free):
         powers = powers + weight * np.array(group, dtype=float)
