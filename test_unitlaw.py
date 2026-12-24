@@ -53,3 +53,11 @@ def test_impossible_and_bad_input():
         find_law("m", {"m": "kg", "a": "m", "t": "s"}, {"m": [1], "a": [1], "t": [1]})
     with pytest.raises(ValueError, match="positive"):
         find_law("a", {"a": "m", "b": "m"}, {"a": [1.0], "b": [-1.0]})
+
+
+@pytest.mark.parametrize("rows", [[1.0], [2.0, 2.0, 2.0]])
+def test_data_that_cannot_settle_the_law_is_refused(rows):
+    # Many laws go through a single point, so a perfect fit would mean nothing.
+    units = {"F": "N", "rho": "kg m^-3", "v": "m s^-1", "d": "m", "mu": "Pa s"}
+    with pytest.raises(ValueError, match="not varied enough"):
+        find_law("F", units, {name: rows for name in units})
